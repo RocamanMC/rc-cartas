@@ -34,6 +34,7 @@ import { PWAInstallBanner } from './components/PWAInstallBanner';
 import { type TapeteTheme } from './components/TableSettingsModal';
 import { haptics } from './utils/haptics';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { PrivacyModal } from './components/PrivacyModal';
 import { initAdMobBanner, isNativeApp, maybeShowInterstitialOnMatchEnd } from './utils/admob';
 import { OrosIcon, CopasIcon, EspadasIcon, BastosIcon } from './components/SpanishDeckIcons';
 
@@ -45,6 +46,7 @@ export default function App() {
   const [moreGamesOpen, setMoreGamesOpen] = useState(false);
   const [sorteoOpen, setSorteoOpen] = useState(false);
   const [timerOpen, setTimerOpen] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const [adBannerHeight, setAdBannerHeight] = useState(0);
 
   useEffect(() => {
@@ -496,6 +498,7 @@ export default function App() {
               onChangeTheme={handleThemeChange}
               hapticsEnabled={hapticsEnabled}
               onToggleHaptics={handleToggleHaptics}
+              onOpenPrivacy={() => setPrivacyOpen(true)}
               onSelectGameWithPlayers={(targetGame, selectedProfiles) => {
                 if (targetGame === 'escoba') {
                   setEscobaGame({
@@ -557,7 +560,14 @@ export default function App() {
           <BastosIcon className="w-4 h-4 opacity-40 hover:opacity-80 transition-opacity" />
         </div>
         <p className="font-deck text-[11px] text-amber-200/60">
-          CartasRC · Anotador clásico de cartas para baraja española
+          CartasRC · Anotador clásico de cartas para baraja española ·{' '}
+          <button
+            type="button"
+            onClick={() => setPrivacyOpen(true)}
+            className="underline hover:text-amber-200 cursor-pointer"
+          >
+            Política de Privacidad
+          </button>
         </p>
       </footer>
 
@@ -623,6 +633,9 @@ export default function App() {
         onClose={() => setMoreGamesOpen(false)}
         onPlayInLibre={handlePlayInLibre}
       />
+
+      {/* Privacy Modal */}
+      <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
 
       {/* Victory Celebration Modal */}
       <VictoryModal

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { PlayerProfile, GameType, AvatarSuit } from '../types';
 import { SpanishSuitIcon, AVATAR_SUIT_OPTIONS } from './SpanishDeckIcons';
-import { UserPlus, Edit2, Trash2, Trophy, Users, Search, Play, Check, Palette, Smartphone, Sparkles, Lock, Loader2 } from 'lucide-react';
+import { UserPlus, Edit2, Trash2, Trophy, Users, Search, Play, Check, Palette, Smartphone, Sparkles, Lock, Loader2, ShieldCheck } from 'lucide-react';
 import { sounds } from '../utils/sound';
 import { haptics } from '../utils/haptics';
 import { ConfirmModal } from './ConfirmModal';
@@ -16,6 +16,7 @@ interface ProfilesViewProps {
   onChangeTheme?: (theme: TapeteTheme) => void;
   hapticsEnabled?: boolean;
   onToggleHaptics?: () => void;
+  onOpenPrivacy?: () => void;
 }
 
 export const ProfilesView: React.FC<ProfilesViewProps> = ({
@@ -26,6 +27,7 @@ export const ProfilesView: React.FC<ProfilesViewProps> = ({
   onChangeTheme,
   hapticsEnabled = true,
   onToggleHaptics,
+  onOpenPrivacy,
 }) => {
   const [unlockedThemes, setUnlockedThemes] = useState<string[]>(loadUnlockedThemes);
   const [loadingAdTheme, setLoadingAdTheme] = useState<TapeteTheme | null>(null);
@@ -316,6 +318,19 @@ export const ProfilesView: React.FC<ProfilesViewProps> = ({
             <p className="text-[11px] text-amber-300 bg-amber-950/60 border border-amber-500/40 rounded-lg px-2.5 py-1.5 mt-2">
               {adError}
             </p>
+          )}
+
+          {onOpenPrivacy && (
+            <div className="pt-2 border-t border-amber-900/40 flex justify-end">
+              <button
+                type="button"
+                onClick={onOpenPrivacy}
+                className="inline-flex items-center gap-1.5 text-xs text-emerald-300/80 hover:text-amber-300 transition-colors cursor-pointer"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Política de Privacidad</span>
+              </button>
+            </div>
           )}
 
           {hapticsEnabled && (
