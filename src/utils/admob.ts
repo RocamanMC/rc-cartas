@@ -18,10 +18,10 @@ import {
  * 3. Sustituye el APPLICATION_ID en android/app/src/main/AndroidManifest.xml por tu App ID real.
  */
 export const ADMOB_CONFIG = {
-  isTesting: true,
-  bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // ID oficial de prueba Banner
-  rewardedAdId: 'ca-app-pub-3940256099942544/5224354917', // ID oficial de prueba Rewarded
-  interstitialAdId: 'ca-app-pub-3940256099942544/1033173712', // ID oficial de prueba Intersticial
+  isTesting: false, // Producción con los IDs reales de AdMob (no hacer clics propios en anuncios reales)
+  bannerAdId: 'ca-app-pub-5598220747675867/1847365213', // Banner Inferior
+  rewardedAdId: 'ca-app-pub-5598220747675867/8133959007', // Tapetes Recompensa
+  interstitialAdId: 'ca-app-pub-5598220747675867/5316223979', // Fin Partida Intersticial
 };
 
 const DEFAULT_BANNER_HEIGHT_CSS = 60;
