@@ -419,12 +419,12 @@ export const MusScorer: React.FC<MusScorerProps> = ({
   ];
 
   return (
-    <div className="w-full max-w-lg mx-auto px-2 sm:px-4 py-2 sm:py-4 space-y-3 select-none">
-      <div className="w-full flex flex-col space-y-3">
+    <div className="w-full max-w-lg mx-auto px-1.5 sm:px-4 py-0.5 sm:py-3 space-y-1.5 sm:space-y-2.5 select-none">
+      <div className="w-full flex flex-col space-y-1.5 sm:space-y-2.5">
         {/* ======================================================== */}
         {/* TOP TAB SWITCHER: [ 🃏 MARCADOR ] vs [ 📜 REGLAS E HISTORIAL ] */}
         {/* ======================================================== */}
-        <div className="flex items-center justify-between gap-1 px-1.5 py-1.5 bg-zinc-900/95 rounded-2xl border border-zinc-800 shadow-md">
+        <div className="flex items-center justify-between gap-1 px-1 py-1 bg-zinc-900/95 rounded-xl border border-zinc-800 shadow-md">
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -432,7 +432,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                 sounds.playTap();
                 setActiveTab('marcador');
               }}
-              className={`px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 rounded-lg font-bold text-xs transition-all cursor-pointer flex items-center gap-1 ${
                 activeTab === 'marcador'
                   ? 'bg-amber-400 text-amber-950 shadow-md ring-1 ring-amber-300'
                   : 'text-zinc-400 hover:text-white hover:bg-zinc-800/80'
@@ -447,7 +447,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                 sounds.playTap();
                 setActiveTab('historial');
               }}
-              className={`px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 rounded-lg font-bold text-xs transition-all cursor-pointer flex items-center gap-1 ${
                 activeTab === 'historial'
                   ? 'bg-amber-400 text-amber-950 shadow-md ring-1 ring-amber-300'
                   : 'text-zinc-400 hover:text-white hover:bg-zinc-800/80'
@@ -469,7 +469,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
               type="button"
               onClick={handleUndo}
               disabled={game.historialTantos.length === 0}
-              className={`p-1.5 px-2 rounded-xl border transition-all flex items-center gap-1 text-xs cursor-pointer ${
+              className={`p-1 px-1.5 rounded-lg border transition-all flex items-center gap-1 text-xs cursor-pointer ${
                 game.historialTantos.length > 0
                   ? 'bg-zinc-800/90 hover:bg-zinc-700 border-zinc-600 text-zinc-200 active:scale-95'
                   : 'bg-zinc-900/40 border-zinc-800 text-zinc-600 cursor-not-allowed'
@@ -483,7 +483,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
             <button
               type="button"
               onClick={() => setConfirmResetOpen(true)}
-              className="p-1.5 px-2 rounded-xl border border-zinc-700/60 bg-zinc-800/80 hover:bg-red-950/40 text-zinc-300 hover:text-red-300 text-xs transition-colors cursor-pointer"
+              className="p-1 px-1.5 rounded-lg border border-zinc-700/60 bg-zinc-800/80 hover:bg-red-950/40 text-zinc-300 hover:text-red-300 text-xs transition-colors cursor-pointer"
               title="Reiniciar partida"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -495,20 +495,20 @@ export const MusScorer: React.FC<MusScorerProps> = ({
         {/* PESTAÑA 1: MARCADOR VERTICAL                             */}
         {/* ======================================================== */}
         {activeTab === 'marcador' && (
-          <div className="w-full flex flex-col space-y-3">
+          <div className="w-full flex flex-col space-y-1.5 sm:space-y-2.5">
             {/* Top 2-Column Scoreboard */}
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="grid grid-cols-2 gap-2">
               {/* ==================== EQUIPO A (P1) ==================== */}
-              <div className="flex flex-col items-center space-y-2">
+              <div className="flex flex-col items-center space-y-1">
                 {/* Vacas & Juegos dots */}
                 <div className="w-full flex items-center justify-between px-1">
-                  <div className="flex flex-col items-start gap-1">
-                    <span className="text-[11px] font-medium text-zinc-400">Vacas</span>
-                    <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1">
+                    <span className="text-[10px] font-medium text-zinc-400">Vacas</span>
+                    <div className="flex items-center gap-0.5">
                       {Array.from({ length: game.vacasObjetivo }).map((_, idx) => (
                         <span
                           key={idx}
-                          className={`w-2.5 h-2.5 rounded-sm transition-colors ${
+                          className={`w-2 h-2 rounded-sm transition-colors ${
                             idx < game.vacasGanadasP1
                               ? 'bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.6)]'
                               : 'bg-zinc-800 border border-zinc-700'
@@ -518,9 +518,9 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex flex-col items-end gap-1">
-                    <span className="text-[11px] font-medium text-zinc-400">Juegos</span>
-                    <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1">
+                    <span className="text-[10px] font-medium text-zinc-400">Juegos</span>
+                    <div className="flex items-center gap-0.5">
                       {Array.from({ length: game.juegosPorVaca }).map((_, idx) => (
                         <button
                           key={idx}
@@ -529,7 +529,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                             handleChicosStep('p1', idx < game.juegosGanadosP1 ? -1 : 1)
                           }
                           title="Toca para ajustar Juegos/Chicos"
-                          className={`w-2.5 h-2.5 rounded-sm transition-colors cursor-pointer ${
+                          className={`w-2 h-2 rounded-sm transition-colors cursor-pointer ${
                             idx < game.juegosGanadosP1
                               ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]'
                               : 'bg-zinc-800 border border-zinc-700 hover:border-zinc-500'
@@ -561,11 +561,11 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                         value={teamNameInput}
                         onChange={(e) => setTeamNameInput(e.target.value)}
                         autoFocus
-                        className="bg-zinc-800 text-white font-bold text-center px-1.5 py-0.5 rounded border border-emerald-400 text-sm max-w-[110px] focus:outline-none"
+                        className="bg-zinc-800 text-white font-bold text-center px-1.5 py-0.5 rounded border border-emerald-400 text-xs max-w-[100px] focus:outline-none"
                       />
                       <button
                         type="submit"
-                        className="text-xs bg-emerald-600 text-white font-bold px-2 py-0.5 rounded cursor-pointer"
+                        className="text-[11px] bg-emerald-600 text-white font-bold px-1.5 py-0.5 rounded cursor-pointer"
                       >
                         OK
                       </button>
@@ -577,7 +577,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                         setEditingTeamName('p1');
                         setTeamNameInput(game.pareja1.name);
                       }}
-                      className="text-base sm:text-lg font-bold text-white hover:text-amber-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer truncate max-w-full"
+                      className="text-sm sm:text-base font-bold text-white hover:text-amber-300 transition-colors flex items-center justify-center gap-1 cursor-pointer truncate max-w-full"
                       title="Toca para cambiar nombre"
                     >
                       <span className="truncate">{game.pareja1.name}</span>
@@ -586,16 +586,16 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                 </div>
 
                 {/* Big Score */}
-                <div className="text-5xl sm:text-6xl font-black text-white tracking-tight tabular-nums leading-none py-1">
+                <div className="text-4xl sm:text-5xl font-black text-white tracking-tight tabular-nums leading-none">
                   {game.piedrasP1}
                 </div>
 
                 {/* Action Buttons: [-1] [+1] [+5] */}
-                <div className="flex items-center justify-center gap-1.5">
+                <div className="flex items-center justify-center gap-1.5 pt-0.5 w-full px-1">
                   <button
                     type="button"
                     onClick={() => handleTeamPoints('p1', -1)}
-                    className="w-11 h-10 rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-red-700/60 text-red-400 font-bold text-base active:scale-95 transition-all cursor-pointer flex items-center justify-center"
+                    className="flex-1 h-9 rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-red-700/60 text-red-400 font-bold text-base active:scale-95 transition-all cursor-pointer flex items-center justify-center"
                     title="Restar 1 piedra"
                   >
                     -1
@@ -603,7 +603,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                   <button
                     type="button"
                     onClick={() => handleTeamPoints('p1', 1)}
-                    className="w-12 h-11 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-600/70 text-emerald-400 font-bold text-lg active:scale-95 transition-all cursor-pointer flex items-center justify-center shadow-md"
+                    className="flex-[1.2] h-10 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-600/70 text-emerald-400 font-bold text-lg active:scale-95 transition-all cursor-pointer flex items-center justify-center shadow-md"
                     title="Sumar 1 piedra"
                   >
                     +1
@@ -611,7 +611,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                   <button
                     type="button"
                     onClick={() => handleTeamPoints('p1', 5)}
-                    className="w-11 h-10 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-600/70 text-emerald-400 font-bold text-base active:scale-95 transition-all cursor-pointer flex items-center justify-center"
+                    className="flex-1 h-9 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-600/70 text-emerald-400 font-bold text-base active:scale-95 transition-all cursor-pointer flex items-center justify-center"
                     title="Sumar 1 amarraco (+5 piedras)"
                   >
                     +5
@@ -620,16 +620,16 @@ export const MusScorer: React.FC<MusScorerProps> = ({
               </div>
 
               {/* ==================== EQUIPO B (P2) ==================== */}
-              <div className="flex flex-col items-center space-y-2">
+              <div className="flex flex-col items-center space-y-1">
                 {/* Vacas & Juegos dots */}
                 <div className="w-full flex items-center justify-between px-1">
-                  <div className="flex flex-col items-start gap-1">
-                    <span className="text-[11px] font-medium text-zinc-400">Vacas</span>
-                    <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1">
+                    <span className="text-[10px] font-medium text-zinc-400">Vacas</span>
+                    <div className="flex items-center gap-0.5">
                       {Array.from({ length: game.vacasObjetivo }).map((_, idx) => (
                         <span
                           key={idx}
-                          className={`w-2.5 h-2.5 rounded-sm transition-colors ${
+                          className={`w-2 h-2 rounded-sm transition-colors ${
                             idx < game.vacasGanadasP2
                               ? 'bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.6)]'
                               : 'bg-zinc-800 border border-zinc-700'
@@ -639,9 +639,9 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex flex-col items-end gap-1">
-                    <span className="text-[11px] font-medium text-zinc-400">Juegos</span>
-                    <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1">
+                    <span className="text-[10px] font-medium text-zinc-400">Juegos</span>
+                    <div className="flex items-center gap-0.5">
                       {Array.from({ length: game.juegosPorVaca }).map((_, idx) => (
                         <button
                           key={idx}
@@ -650,7 +650,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                             handleChicosStep('p2', idx < game.juegosGanadosP2 ? -1 : 1)
                           }
                           title="Toca para ajustar Juegos/Chicos"
-                          className={`w-2.5 h-2.5 rounded-sm transition-colors cursor-pointer ${
+                          className={`w-2 h-2 rounded-sm transition-colors cursor-pointer ${
                             idx < game.juegosGanadosP2
                               ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]'
                               : 'bg-zinc-800 border border-zinc-700 hover:border-zinc-500'
@@ -682,11 +682,11 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                         value={teamNameInput}
                         onChange={(e) => setTeamNameInput(e.target.value)}
                         autoFocus
-                        className="bg-zinc-800 text-white font-bold text-center px-1.5 py-0.5 rounded border border-emerald-400 text-sm max-w-[110px] focus:outline-none"
+                        className="bg-zinc-800 text-white font-bold text-center px-1.5 py-0.5 rounded border border-emerald-400 text-xs max-w-[100px] focus:outline-none"
                       />
                       <button
                         type="submit"
-                        className="text-xs bg-emerald-600 text-white font-bold px-2 py-0.5 rounded cursor-pointer"
+                        className="text-[11px] bg-emerald-600 text-white font-bold px-1.5 py-0.5 rounded cursor-pointer"
                       >
                         OK
                       </button>
@@ -698,7 +698,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                         setEditingTeamName('p2');
                         setTeamNameInput(game.pareja2.name);
                       }}
-                      className="text-base sm:text-lg font-bold text-white hover:text-amber-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer truncate max-w-full"
+                      className="text-sm sm:text-base font-bold text-white hover:text-amber-300 transition-colors flex items-center justify-center gap-1 cursor-pointer truncate max-w-full"
                       title="Toca para cambiar nombre"
                     >
                       <span className="truncate">{game.pareja2.name}</span>
@@ -707,16 +707,16 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                 </div>
 
                 {/* Big Score */}
-                <div className="text-5xl sm:text-6xl font-black text-white tracking-tight tabular-nums leading-none py-1">
+                <div className="text-4xl sm:text-5xl font-black text-white tracking-tight tabular-nums leading-none">
                   {game.piedrasP2}
                 </div>
 
                 {/* Action Buttons: [-1] [+1] [+5] */}
-                <div className="flex items-center justify-center gap-1.5">
+                <div className="flex items-center justify-center gap-1.5 pt-0.5 w-full px-1">
                   <button
                     type="button"
                     onClick={() => handleTeamPoints('p2', -1)}
-                    className="w-11 h-10 rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-red-700/60 text-red-400 font-bold text-base active:scale-95 transition-all cursor-pointer flex items-center justify-center"
+                    className="flex-1 h-9 rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-red-700/60 text-red-400 font-bold text-base active:scale-95 transition-all cursor-pointer flex items-center justify-center"
                     title="Restar 1 piedra"
                   >
                     -1
@@ -724,7 +724,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                   <button
                     type="button"
                     onClick={() => handleTeamPoints('p2', 1)}
-                    className="w-12 h-11 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-600/70 text-emerald-400 font-bold text-lg active:scale-95 transition-all cursor-pointer flex items-center justify-center shadow-md"
+                    className="flex-[1.2] h-10 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-600/70 text-emerald-400 font-bold text-lg active:scale-95 transition-all cursor-pointer flex items-center justify-center shadow-md"
                     title="Sumar 1 piedra"
                   >
                     +1
@@ -732,7 +732,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                   <button
                     type="button"
                     onClick={() => handleTeamPoints('p2', 5)}
-                    className="w-11 h-10 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-600/70 text-emerald-400 font-bold text-base active:scale-95 transition-all cursor-pointer flex items-center justify-center"
+                    className="flex-1 h-9 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-600/70 text-emerald-400 font-bold text-base active:scale-95 transition-all cursor-pointer flex items-center justify-center"
                     title="Sumar 1 amarraco (+5 piedras)"
                   >
                     +5
@@ -742,11 +742,11 @@ export const MusScorer: React.FC<MusScorerProps> = ({
             </div>
 
             {/* Center Órdago Pill Button */}
-            <div className="flex justify-center pt-1">
+            <div className="flex justify-center">
               <button
                 type="button"
                 onClick={() => setOrdagoModalOpen(true)}
-                className="px-7 py-1.5 rounded-full bg-amber-900/40 hover:bg-amber-800/60 border border-amber-500/40 text-amber-300 font-bold text-sm shadow-md active:scale-95 transition-all cursor-pointer"
+                className="px-6 py-1 rounded-full bg-amber-900/40 hover:bg-amber-800/60 border border-amber-500/40 text-amber-300 font-bold text-xs shadow-md active:scale-95 transition-all cursor-pointer"
                 title="Lanzar un Órdago"
               >
                 Órdago
@@ -754,7 +754,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
             </div>
 
             {/* 4 Vertical Lance Cards */}
-            <div className="space-y-2.5">
+            <div className="space-y-1.5">
               {lanceRows.map((lance) => {
                 const pot = lancePots[lance.id];
                 const isLastRow = lance.id === 'juego';
@@ -762,7 +762,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                 return (
                   <div
                     key={lance.id}
-                    className="bg-zinc-900/90 border border-zinc-800 rounded-2xl px-3 py-3 space-y-2.5 shadow-md"
+                    className="bg-zinc-900/90 border border-zinc-800 rounded-xl px-2.5 py-1.5 space-y-1 shadow-md"
                   >
                     {/* Centered Lance Title */}
                     <div className="flex items-center justify-center">
@@ -776,7 +776,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                             handleClearLancePot(lance.id);
                           }
                         }}
-                        className="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-200 hover:text-amber-300 transition-colors cursor-pointer"
+                        className="text-[11px] font-bold uppercase tracking-wider text-zinc-200 hover:text-amber-300 transition-colors cursor-pointer leading-none"
                         title={
                           isLastRow
                             ? 'Toca para alternar entre Juego y Punto'
@@ -790,17 +790,17 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                     </div>
 
                     {/* Controls Row: [Equipo A]  [-] 0 [+]  [Equipo B] */}
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-1.5">
                       <button
                         type="button"
                         onClick={() => handleAwardLance(lance.id, 'p1')}
-                        className="min-w-[88px] max-w-[115px] py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600/50 text-white font-semibold text-xs sm:text-sm truncate active:scale-95 transition-all cursor-pointer"
+                        className="flex-1 min-w-0 h-10 px-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600/50 text-white font-bold text-sm truncate active:scale-95 transition-all cursor-pointer"
                         title={`Asignar ${lance.label} (${pot > 0 ? pot : 1} tanto${pot > 1 ? 's' : ''}) a ${game.pareja1.name}`}
                       >
                         {game.pareja1.name}
                       </button>
 
-                      <div className="flex items-center gap-2.5 sm:gap-3">
+                      <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
                           onClick={() => handleAddLancePot(lance.id, -1)}
@@ -810,7 +810,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                           <Minus className="w-5 h-5 stroke-[2.5]" />
                         </button>
 
-                        <span className="w-8 text-center text-2xl font-black text-white tabular-nums select-none">
+                        <span className="w-7 text-center text-xl font-black text-white tabular-nums select-none">
                           {pot}
                         </span>
 
@@ -827,7 +827,7 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleAwardLance(lance.id, 'p2')}
-                        className="min-w-[88px] max-w-[115px] py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600/50 text-white font-semibold text-xs sm:text-sm truncate active:scale-95 transition-all cursor-pointer"
+                        className="flex-1 min-w-0 h-10 px-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600/50 text-white font-bold text-sm truncate active:scale-95 transition-all cursor-pointer"
                         title={`Asignar ${lance.label} (${pot > 0 ? pot : 1} tanto${pot > 1 ? 's' : ''}) a ${game.pareja2.name}`}
                       >
                         {game.pareja2.name}
@@ -836,17 +836,6 @@ export const MusScorer: React.FC<MusScorerProps> = ({
                   </div>
                 );
               })}
-            </div>
-
-            {/* Quick Footer Info Bar */}
-            <div className="flex items-center justify-between px-2 py-1 bg-zinc-900/60 rounded-xl border border-zinc-800/60 text-[11px] text-zinc-400">
-              <span className="truncate">
-                Chico a <strong className="text-zinc-200">{game.tantosPorJuego} piedras</strong> • Vaca a{' '}
-                <strong className="text-zinc-200">{game.juegosPorVaca} chicos</strong>
-              </span>
-              <span className="text-zinc-500">
-                Toca el equipo para asignar
-              </span>
             </div>
           </div>
         )}

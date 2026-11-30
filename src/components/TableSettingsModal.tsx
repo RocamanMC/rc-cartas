@@ -1,9 +1,25 @@
-import React from 'react';
-import { X, Palette, Smartphone, Volume2, Check, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, Palette, Smartphone, Volume2, Check, Sparkles, Lock, Loader2 } from 'lucide-react';
 import { sounds } from '../utils/sound';
 import { haptics } from '../utils/haptics';
+import { isNativeApp, showRewardedAd } from '../utils/admob';
 
 export type TapeteTheme = 'verde' | 'rojo' | 'azul' | 'negro';
+
+const UNLOCKED_THEMES_KEY = 'cartasrc_unlocked_themes';
+
+function loadUnlockedThemes(): TapeteTheme[] {
+  try {
+    const raw = localStorage.getItem(UNLOCKED_THEMES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return Array.from(new Set<TapeteTheme>(['verde', ...parsed]));
+      }
+    }
+  } catch {}
+  return ['verde'];
+}
 
 interface TableSettingsModalProps {
   isOpen: boolean;
@@ -26,7 +42,13 @@ export const TableSettingsModal: React.FC<TableSettingsModalProps> = ({
   hapticsEnabled,
   onToggleHaptics,
 }) => {
+  const [unlockedThemes, setUnlockedThemes] = useState<TapeteTheme[]>(loadUnlockedThemes);
+  const [loadingAdTheme, setLoadingAdTheme] = useState<TapeteTheme | null>(null);
+  const [adError, setAdError] = useState<string | null>(null);
+
   if (!isOpen) return null;
+
+  const nativeMode = isNativeApp();
 
   const themes: {
     id: TapeteTheme;
@@ -65,7 +87,29 @@ export const TableSettingsModal: React.FC<TableSettingsModalProps> = ({
     },
   ];
 
-  const handleSelectTheme = (theme: TapeteTheme) => {
+  const handleSelectTheme = async (theme: TapeteTheme) => {
+    setAdError(null);
+    const isLocked = nativeMode && theme !== 'verde' && !unlockedThemes.includes(theme);
+
+    if (isLocked) {
+      if (loadingAdTheme) return;
+      sounds.playTap();
+      setLoadingAdTheme(theme);
+      const rewarded = await showRewardedAd();
+      setLoadingAdTheme(null);
+
+      if (!rewarded) {
+        setAdError('No se completó el anuncio. Inténtalo de nuevo con conexión para desbloquear este tapete.');
+        return;
+      }
+
+      const nextUnlocked: TapeteTheme[] = Array.from(new Set<TapeteTheme>([...unlockedThemes, theme]));
+      setUnlockedThemes(nextUnlocked);
+      try {
+        localStorage.setItem(UNLOCKED_THEMES_KEY, JSON.stringify(nextUnlocked));
+      } catch {}
+    }
+
     sounds.playCardFlick();
     haptics.point();
     onChangeTheme(theme);
@@ -114,33 +158,53 @@ export const TableSettingsModal: React.FC<TableSettingsModalProps> = ({
             <div className="grid grid-cols-2 gap-2.5">
               {themes.map((t) => {
                 const isSelected = currentTheme === t.id;
+                const isLocked = nativeMode && t.id !== 'verde' && !unlockedThemes.includes(t.id);
+                const isLoadingAd = loadingAdTheme === t.id;
                 return (
                   <button
                     key={t.id}
-                    onClick={() => handleSelectTheme(t.id)}
+                    onClick={() => void handleSelectTheme(t.id)}
+                    disabled={loadingAdTheme !== null}
                     className={`relative p-3 rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between h-24 ${
                       isSelected
                         ? `${t.previewBg} ring-2 ring-amber-400 shadow-lg scale-[1.02]`
-                        : `${t.previewBg} opacity-80 hover:opacity-100 hover:scale-[1.01]`
+                        : `${t.previewBg} opacity-85 hover:opacity-100 hover:scale-[1.01]`
                     }`}
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-1">
                       <span className="text-xs font-bold text-white font-deck">
                         {t.name}
                       </span>
-                      {isSelected && (
-                        <div className="w-5 h-5 rounded-full bg-amber-400 text-amber-950 flex items-center justify-center">
+                      {isLoadingAd ? (
+                        <Loader2 className="w-4 h-4 text-amber-300 animate-spin shrink-0" />
+                      ) : isSelected ? (
+                        <div className="w-5 h-5 rounded-full bg-amber-400 text-amber-950 flex items-center justify-center shrink-0">
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
                         </div>
-                      )}
+                      ) : isLocked ? (
+                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-[9px] font-bold text-amber-200 shrink-0">
+                          <Lock className="w-2.5 h-2.5" />
+                          <span>Anuncio</span>
+                        </span>
+                      ) : null}
                     </div>
                     <span className="text-[10px] text-slate-300 leading-tight">
-                      {t.subtitle}
+                      {isLoadingAd
+                        ? 'Cargando anuncio...'
+                        : isLocked
+                        ? 'Ver un vídeo corto para desbloquear'
+                        : t.subtitle}
                     </span>
                   </button>
                 );
               })}
             </div>
+
+            {adError && (
+              <p className="text-[11px] text-amber-300 bg-amber-950/60 border border-amber-500/40 rounded-lg px-2.5 py-1.5">
+                {adError}
+              </p>
+            )}
           </div>
 
           {/* Section 2: Haptics & Vibration */}

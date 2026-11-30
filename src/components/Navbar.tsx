@@ -36,7 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="border-b border-amber-900/40 bg-[#072415]/95 backdrop-blur-md px-2.5 sm:px-6 py-2 sm:py-2.5 sticky top-0 z-30 shadow-md">
+    <header className="border-b border-amber-900/40 bg-[#072415]/95 backdrop-blur-md px-2.5 sm:px-6 py-1.5 sm:py-2.5 sticky top-0 z-30 shadow-md">
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-1.5 sm:gap-4">
         {/* Zone 1: Brand wordmark CartasRC */}
         <button

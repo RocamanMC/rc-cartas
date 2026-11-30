@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { PlayerProfile, GameType, AvatarSuit } from '../types';
 import { SpanishSuitIcon, AVATAR_SUIT_OPTIONS } from './SpanishDeckIcons';
-import { UserPlus, Edit2, Trash2, Trophy, Users, Search, Play, Check, Palette, Smartphone, Sparkles } from 'lucide-react';
+import { UserPlus, Edit2, Trash2, Trophy, Users, Search, Play, Check, Palette, Smartphone, Sparkles, Lock, Loader2 } from 'lucide-react';
 import { sounds } from '../utils/sound';
 import { haptics } from '../utils/haptics';
 import { ConfirmModal } from './ConfirmModal';
 import { TapeteTheme } from './TableSettingsModal';
+import { isNativeApp, loadUnlockedThemes, saveUnlockedTheme, showRewardedAd } from '../utils/admob';
 
 interface ProfilesViewProps {
   profiles: PlayerProfile[];
@@ -26,6 +27,34 @@ export const ProfilesView: React.FC<ProfilesViewProps> = ({
   hapticsEnabled = true,
   onToggleHaptics,
 }) => {
+  const [unlockedThemes, setUnlockedThemes] = useState<string[]>(loadUnlockedThemes);
+  const [loadingAdTheme, setLoadingAdTheme] = useState<TapeteTheme | null>(null);
+  const [adError, setAdError] = useState<string | null>(null);
+  const nativeMode = isNativeApp();
+
+  const handleSelectTheme = async (theme: TapeteTheme) => {
+    setAdError(null);
+    const isLocked = nativeMode && theme !== 'verde' && !unlockedThemes.includes(theme);
+
+    if (isLocked) {
+      if (loadingAdTheme) return;
+      sounds.playTap();
+      setLoadingAdTheme(theme);
+      const rewarded = await showRewardedAd();
+      setLoadingAdTheme(null);
+
+      if (!rewarded) {
+        setAdError('No se completó el anuncio. Inténtalo de nuevo con conexión para desbloquear este tapete.');
+        return;
+      }
+      setUnlockedThemes(saveUnlockedTheme(theme));
+    }
+
+    sounds.playCardFlick();
+    haptics.point();
+    onChangeTheme?.(theme);
+  };
+
   // Confirm modal state
   const [deleteConfirm, setDeleteConfirm] = useState<{
     isOpen: boolean;
@@ -241,38 +270,53 @@ export const ProfilesView: React.FC<ProfilesViewProps> = ({
               },
             ].map((th) => {
               const isSelected = currentTheme === th.id;
+              const isLocked = nativeMode && th.id !== 'verde' && !unlockedThemes.includes(th.id);
+              const isLoadingAd = loadingAdTheme === th.id;
               return (
                 <button
                   key={th.id}
                   type="button"
-                  onClick={() => {
-                    sounds.playCardFlick();
-                    haptics.point();
-                    onChangeTheme(th.id);
-                  }}
+                  disabled={loadingAdTheme !== null}
+                  onClick={() => void handleSelectTheme(th.id)}
                   className={`relative p-3 rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between h-20 ${
                     isSelected
                       ? `${th.swatch} ring-2 ring-amber-400 shadow-lg scale-[1.02]`
-                      : `${th.swatch} opacity-75 hover:opacity-100 hover:scale-[1.01]`
+                      : `${th.swatch} opacity-85 hover:opacity-100 hover:scale-[1.01]`
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold text-white font-deck truncate">
                       {th.name}
                     </span>
-                    {isSelected && (
+                    {isLoadingAd ? (
+                      <Loader2 className="w-4 h-4 text-amber-300 animate-spin shrink-0" />
+                    ) : isSelected ? (
                       <div className="w-4 h-4 rounded-full bg-amber-400 text-amber-950 flex items-center justify-center shrink-0">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </div>
-                    )}
+                    ) : isLocked ? (
+                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-[9px] font-bold text-amber-200 shrink-0">
+                        <Lock className="w-2.5 h-2.5" />
+                        <span>Anuncio</span>
+                      </span>
+                    ) : null}
                   </div>
                   <span className="text-[10px] text-slate-300 truncate">
-                    {th.desc}
+                    {isLoadingAd
+                      ? 'Cargando anuncio...'
+                      : isLocked
+                      ? 'Ver vídeo para desbloquear'
+                      : th.desc}
                   </span>
                 </button>
               );
             })}
           </div>
+          {adError && (
+            <p className="text-[11px] text-amber-300 bg-amber-950/60 border border-amber-500/40 rounded-lg px-2.5 py-1.5 mt-2">
+              {adError}
+            </p>
+          )}
 
           {hapticsEnabled && (
             <div className="flex justify-end pt-1">

@@ -34,6 +34,7 @@ import { PWAInstallBanner } from './components/PWAInstallBanner';
 import { type TapeteTheme } from './components/TableSettingsModal';
 import { haptics } from './utils/haptics';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { initAdMobBanner, isNativeApp, maybeShowInterstitialOnMatchEnd } from './utils/admob';
 import { OrosIcon, CopasIcon, EspadasIcon, BastosIcon } from './components/SpanishDeckIcons';
 
 export default function App() {
@@ -44,6 +45,17 @@ export default function App() {
   const [moreGamesOpen, setMoreGamesOpen] = useState(false);
   const [sorteoOpen, setSorteoOpen] = useState(false);
   const [timerOpen, setTimerOpen] = useState(false);
+  const [adBannerHeight, setAdBannerHeight] = useState(0);
+
+  useEffect(() => {
+    let cleanup: (() => void) | undefined;
+    void initAdMobBanner(setAdBannerHeight).then((fn) => {
+      cleanup = fn;
+    });
+    return () => {
+      cleanup?.();
+    };
+  }, []);
 
   // Table Felt Theme State ('verde' | 'rojo' | 'azul' | 'negro')
   const [currentTheme, setCurrentTheme] = useState<TapeteTheme>(() => {
@@ -271,6 +283,7 @@ export default function App() {
   const handleRestartCurrentGame = () => {
     setVictoryState((prev) => ({ ...prev, isOpen: false }));
     sounds.playCardFlick();
+    void maybeShowInterstitialOnMatchEnd();
 
     if (currentGame === 'escoba') {
       setEscobaGame({ ...defaultEscobaGame, players: escobaGame.players });
@@ -407,11 +420,14 @@ export default function App() {
         onOpenMoreGames={handleOpenMoreGames}
       />
 
-      {/* PWA In-App Install Prompt Banner */}
-      <PWAInstallBanner />
+      {/* PWA In-App Install Prompt Banner (solo en navegador web) */}
+      {!isNativeApp() && <PWAInstallBanner />}
 
       {/* Main Table Felt Container */}
-      <main className={`flex-1 max-w-5xl w-full mx-auto ${currentGame === 'mus' ? 'px-1 py-1 sm:px-6 sm:py-6 lg:p-8 space-y-2 sm:space-y-6 pb-20 md:pb-8' : 'p-2.5 sm:p-6 lg:p-8 space-y-3 sm:space-y-6 pb-28 md:pb-8'}`}>
+      <main
+        style={adBannerHeight > 0 ? { paddingBottom: `${adBannerHeight + 84}px` } : undefined}
+        className={`flex-1 max-w-5xl w-full mx-auto ${currentGame === 'mus' ? 'px-1 py-1 sm:px-6 sm:py-6 lg:p-8 space-y-2 sm:space-y-6 pb-20 md:pb-8' : 'p-2.5 sm:p-6 lg:p-8 space-y-3 sm:space-y-6 pb-28 md:pb-8'}`}
+      >
         {/* Heraldic Card Banner */}
         <TableBanner
           currentGame={currentGame}
@@ -562,7 +578,11 @@ export default function App() {
       )}
 
       {/* Mobile Fixed Bottom Navigation Bar */}
-      <MobileBottomNav currentGame={currentGame} onSelectGame={handleSelectGame} />
+      <MobileBottomNav
+        currentGame={currentGame}
+        onSelectGame={handleSelectGame}
+        bottomOffset={adBannerHeight}
+      />
 
       {/* Sorteo de Mesa Modal */}
       <SorteoModal
